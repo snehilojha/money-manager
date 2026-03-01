@@ -1,0 +1,24 @@
+bank: Kotak
+sender_ids:
+  - VM-KOTAKB
+  - BZ-KOTAKB
+patterns:
+  - type: debit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+debited\s+from\s+(?:your\s+)?(?:Kotak\s+(?:Bank\s+)?)?(?:A/c|Acct)\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-\/\w]+)(?:\s+to\s+(?P<merchant>[^\.]+?))?\.?\s*(?:UPI\s+Ref:?\s*(?P<ref>\d+))?\.?\s*(?:(?:Avl\s+)?Bal(?:ance)?:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, date, merchant, ref, balance]
+    priority: 1
+
+  - type: credit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+credited\s+to\s+(?:your\s+)?(?:Kotak\s+(?:Bank\s+)?)?(?:A/c|Acct)\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-\/\w]+)(?:\s+(?:by|from)\s+(?P<merchant>[^\.]+?))?\.?\s*(?:Ref:?\s*(?P<ref>\S+))?\.?\s*(?:(?:Avl\s+)?Bal(?:ance)?:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, date, merchant, ref, balance]
+    priority: 2
+
+  - type: debit
+    regex: 'Kotak\s+Bank:?\s*(?:A/c|Acct)\s*[\*X]*(?P<account>\d{4})\s+debited\s+(?:for\s+)?Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+(?:for|at|to)\s+(?P<merchant>[^\.]+?)\s+on\s+(?P<date>[\d\-\/\w]+)\.?\s*(?:Bal:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [account, amount, merchant, date, balance]
+    priority: 3
+
+  - type: reversal
+    regex: '(?:Refund|Reversal):?\s*Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+credited\s+(?:back\s+)?to\s+(?:your\s+)?(?:Kotak\s+(?:Bank\s+)?)?(?:A/c|Acct)\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-\/\w]+)\.?\s*(?:Ref:?\s*(?P<ref>\S+))?\.?\s*(?:Bal:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, date, ref, balance]
+    priority: 4

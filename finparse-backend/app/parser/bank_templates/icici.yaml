@@ -1,0 +1,54 @@
+bank: ICICI
+sender_ids:
+  - VM-ICICIB
+  - BZ-ICICIB
+patterns:
+  - type: debit
+    regex: 'ICICI\s+Bank\s+Acct\s*[\*X]*(?P<account>\d{4})\s+debited\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>[\d\-\w]+);\s*(?P<merchant>[^\.]+?)(?:\s+credited)?\.?\s*(?:UPI:?(?P<ref>\d+))?'
+    fields: [account, amount, date, merchant, ref]
+    priority: 1
+
+  - type: credit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+credited\s+to\s+ICICI\s+Bank\s+Acct\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-\w]+)\s+from\s+(?P<merchant>[^\.]+?)(?:\s*\((?:NEFT:?\s*)?(?P<ref>[^\)]+)\))?\.?\s*(?:Avl\s+Bal:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, date, merchant, ref, balance]
+    priority: 2
+
+  - type: debit
+    regex: 'Your\s+ICICI\s+Bank\s+Credit\s+Card\s*[\*X]*(?P<account>\d{4})\s+was\s+used\s+for\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+at\s+(?P<merchant>[^\s]+)\s+on\s+(?P<date>[\d\-]+)\.?\s*(?:Avl\s+Limit:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [account, amount, merchant, date, balance]
+    priority: 3
+
+  - type: debit
+    regex: 'ICICI\s+Bank:?\s*Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+debited\s+from\s+Acct\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-\w]+)\s+to\s+(?P<merchant>[^\.]+?)(?:\s*\(UPI\s+Ref\s+(?P<ref>\d+)\))?\.?\s*(?:Avl\s+bal\s+Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, date, merchant, ref, balance]
+    priority: 4
+
+  - type: transfer
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+transferred\s+from\s+(?:your\s+)?ICICI\s+Bank\s+Acct\s*[\*X]*(?P<account>\d{4})\s+to\s+Acct\s*[\*X]*(?P<to_account>\d{4})\s+on\s+(?P<date>[\d\-\w]+)\.?\s*(?:Avl\s+Bal:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, to_account, date, balance]
+    priority: 5
+
+  - type: credit
+    regex: 'ICICI\s+Bank\s+Acct\s*[\*X]*(?P<account>\d{4})\s+credited\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>[\d\-\w]+)\.?\s*(?:IMPS\s+from\s+(?P<merchant>[^\.]+?))?(?:\s*\(Ref\s+(?P<ref>\d+)\))?\.?\s*(?:Balance:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [account, amount, date, merchant, ref, balance]
+    priority: 6
+
+  - type: debit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+debited\s+from\s+ICICI\s+Bank\s+Acct\s*[\*X]*(?P<account>\d{4})\s+for\s+(?P<merchant>[^\.]+?)\s+on\s+(?P<date>[\d\-\w]+)\.?\s*(?:Ref:?\s*(?P<ref>\S+))?\.?\s*(?:Bal:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, merchant, date, ref, balance]
+    priority: 7
+
+  - type: reversal
+    regex: 'ICICI\s+Bank:?\s*Refund\s+of\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+credited\s+to\s+Acct\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-\w]+)\.?\s*(?:Merchant:?\s*(?P<merchant>[^\.]+?))?\.?\s*(?:Ref:?\s*(?P<ref>\S+))?'
+    fields: [amount, account, date, merchant, ref]
+    priority: 8
+
+  - type: debit
+    regex: 'Your\s+ICICI\s+Bank\s+Acct\s*[\*X]*(?P<account>\d{4})\s+debited\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+for\s+(?P<merchant>[^\.]+?)\s+on\s+(?P<date>[\d\-\w]+)\.?\s*(?:UPI\s+Ref:?\s*(?P<ref>\d+))?\.?\s*(?:Avl\s+Bal\s+Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, merchant, date, ref, balance]
+    priority: 9
+
+  - type: debit
+    regex: 'ICICI\s+Bank:?\s*EMI\s+of\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+debited\s+from\s+Acct\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-\w]+)\.?\s*(?:Loan\s+Ref:?\s*(?P<ref>\S+))?\.?\s*(?:Balance\s+Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, date, ref, balance]
+    priority: 10

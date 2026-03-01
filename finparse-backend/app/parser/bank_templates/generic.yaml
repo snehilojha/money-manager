@@ -1,0 +1,49 @@
+bank: Generic
+sender_ids: []
+patterns:
+  # Generic debit patterns — catches most Indian bank SMS formats
+  - type: debit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+(?:has\s+been\s+)?debited\s+from\s+(?:your\s+)?(?:\w+\s+(?:Bank\s+)?)?(?:A/c|Acct|a/c)\s*(?:no\.?\s*)?[\*X]*(?P<account>\d{4})(?:\s+on\s+(?P<date>[\d\-\/\w]+))?(?:\s+(?:to|for|at|towards?)\s+(?P<merchant>[^\.]+?))?\.?\s*(?:(?:UPI\s+)?Ref:?\s*(?P<ref>\S+))?\.?\s*(?:(?:Avl\s+)?Bal(?:ance)?:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, date, merchant, ref, balance]
+    priority: 1
+
+  - type: credit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+(?:has\s+been\s+)?credited\s+to\s+(?:your\s+)?(?:\w+\s+(?:Bank\s+)?)?(?:A/c|Acct|a/c)\s*(?:no\.?\s*)?[\*X]*(?P<account>\d{4})(?:\s+on\s+(?P<date>[\d\-\/\w]+))?(?:\s+(?:by|from|via)\s+(?P<merchant>[^\.]+?))?\.?\s*(?:Ref:?\s*(?P<ref>\S+))?\.?\s*(?:(?:Avl\s+)?Bal(?:ance)?:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, date, merchant, ref, balance]
+    priority: 2
+
+  # UPI payment patterns
+  - type: debit
+    regex: '(?:You\s+)?paid\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+to\s+(?P<merchant>[^\.]+?)\.?\s*(?:UPI\s+Ref:?\s*(?P<ref>\d+))?'
+    fields: [amount, merchant, ref]
+    priority: 3
+
+  # Wallet load pattern
+  - type: credit
+    regex: '(?:Your\s+)?(?P<merchant>\w+)\s+(?:Wallet|wallet)\s+(?:is\s+)?loaded\s+with\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\.?\s*(?:Wallet\s+Bal:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [merchant, amount, balance]
+    priority: 4
+
+  # ATM withdrawal
+  - type: debit
+    regex: 'ATM\s+(?:Cash\s+)?Withdrawal:?\s*Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+from\s+(?:your\s+)?(?:A/c|Acct|a/c)\s*[\*X]*(?P<account>\d{4})\s+at\s+(?P<merchant>[^\.]+?)\s+on\s+(?P<date>[\d\-\/\w]+)\.?\s*(?:(?:Avl\s+)?Bal\s+Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, merchant, date, balance]
+    priority: 5
+
+  # Reversal / Refund patterns
+  - type: reversal
+    regex: '(?:Reversed|Refund(?:ed)?):?\s*Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+credited\s+(?:back\s+)?to\s+(?:A/c|Acct|a/c)\s*[\*X]*(?P<account>\d{4})\.?\s*(?:Ref\s+(?P<ref>\d+))?\.?\s*(?:Merchant:?\s*(?P<merchant>[^\.]+?))?\.?\s*(?:Bal:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, ref, merchant, balance]
+    priority: 6
+
+  # Fallback debit — very loose
+  - type: debit
+    regex: '(?:A/c|Acct|a/c)\s*(?:no\.?\s*)?[\*X]*(?P<account>\d{4})\s+(?:is\s+)?debited\s+(?:for\s+)?Rs\.?\s*(?P<amount>[\d,]+\.?\d*)(?:\s+(?:for|to|at|towards?)\s+(?P<merchant>[^\.]+?))?'
+    fields: [account, amount, merchant]
+    priority: 10
+
+  # Fallback credit — very loose
+  - type: credit
+    regex: '(?:A/c|Acct|a/c)\s*(?:no\.?\s*)?[\*X]*(?P<account>\d{4})\s+(?:is\s+)?credited\s+(?:by|with|for)\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)(?:\s+(?:from|by)\s+(?P<merchant>[^\.]+?))?'
+    fields: [account, amount, merchant]
+    priority: 11

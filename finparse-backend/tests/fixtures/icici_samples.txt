@@ -1,0 +1,10 @@
+ICICI Bank Acct XX1234 debited Rs.1,200.00 on 15-Jan-25; Uber India credited. UPI:501234567890. Call 02225693800 to report.
+Rs.30,000.00 credited to ICICI Bank Acct XX5678 on 20-Jan-25 from JOHN DOE (NEFT: SBIN0001234). Avl Bal: Rs.1,45,000.00
+Your ICICI Bank Credit Card XX9876 was used for Rs.5,999.00 at Flipkart on 25-Jan-25. Avl Limit: Rs.2,44,001.00
+ICICI Bank: Rs.750.00 debited from Acct XX1234 on 05-Feb-25 to BigBasket (UPI Ref 503456789012). Avl bal Rs.23,456.00
+Rs 2,500.00 transferred from your ICICI Bank Acct XX1234 to Acct XX4321 on 10-Feb-25. Avl Bal: Rs.20,956.00
+ICICI Bank Acct XX5678 credited Rs.15,000.00 on 15-Feb-25. IMPS from PRIYA SHARMA (Ref 402312345678). Balance: Rs.1,60,000.00
+Rs.199.00 debited from ICICI Bank Acct XX1234 for Spotify subscription on 18-Feb-25. Ref: SPO20250218. Bal: Rs.20,757.00
+ICICI Bank: Refund of Rs.5,999.00 credited to Acct XX9876 on 22-Feb-25. Merchant: Flipkart. Ref: REF20250222001
+Your ICICI Bank Acct XX1234 debited Rs.2,000.00 for Ola ride on 25-Feb-25. UPI Ref: 504567890124. Avl Bal Rs.18,757.00
+ICICI Bank: EMI of Rs.8,333.00 debited from Acct XX4321 on 01-Mar-25. Loan Ref: LN123456. Balance Rs.41,667.00

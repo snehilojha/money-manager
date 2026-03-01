@@ -1,0 +1,55 @@
+bank: HDFC
+sender_ids:
+  - VM-HDFCBK
+  - JD-HDFCBK
+  - BZ-HDFCBK
+patterns:
+  - type: debit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+debited\s+from\s+(?:A/c|Acct)\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-]+)\s+to\s+(?:VPA\s+)?(?P<merchant>[^\(]+?)(?:\s*\(UPI\s+Ref\s+(?:No\.?\s*)?(?P<ref>\d+)\))?'
+    fields: [amount, account, date, merchant, ref]
+    priority: 1
+
+  - type: debit
+    regex: 'Your\s+A/c\s*[\*X]*(?P<account>\d{4})\s+is\s+debited\s+for\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>[\d\-]+)\s+towards?\s+(?P<merchant>[^\.]+?)\.?\s*(?:Avl\s+Bal\s+Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [account, amount, date, merchant, balance]
+    priority: 2
+
+  - type: debit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+debited\s+from\s+(?:A/c|Acct)\s*[\*X]*(?P<account>\d{4})\s+towards?\s+(?:UPI[\-\s]*)?(?P<merchant>[^\.]+?)\.?\s*(?:UPI\s+Ref:?\s*(?P<ref>\d+))?\.?\s*(?:Balance:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, merchant, ref, balance]
+    priority: 3
+
+  - type: debit
+    regex: 'Alert:\s*Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+has\s+been\s+debited\s+from\s+(?:your\s+)?(?:HDFC\s+Bank\s+)?A/c\s*[\*X]*(?P<account>\d{4})\s+for\s+(?:purchase\s+at\s+)?(?P<merchant>[^\.]+?)\.?\s*(?:Avl\s+bal:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, merchant, balance]
+    priority: 4
+
+  - type: debit
+    regex: 'Your\s+HDFC\s+Bank\s+Credit\s+Card\s*[\*X]*(?P<account>\d{4})\s+has\s+been\s+used\s+for\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+at\s+(?P<merchant>[^\s]+)\s+on\s+(?P<date>[\d\-]+)'
+    fields: [account, amount, merchant, date]
+    priority: 5
+
+  - type: credit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+credited\s+to\s+(?:your\s+)?A/c\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-]+)\s+by\s+(?P<merchant>.+?)\.\s*Avl\s+bal:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*)'
+    fields: [amount, account, date, merchant, balance]
+    priority: 5
+
+  - type: credit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+credited\s+to\s+(?:your\s+)?A/c\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-]+)\s+by\s+(?P<merchant>[^\.]+)'
+    fields: [amount, account, date, merchant]
+    priority: 6
+
+  - type: credit
+    regex: 'Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+credited\s+to\s+A/c\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-]+)\.\s*(?:IMPS\s+Ref\s+(?P<ref>\d+))?\.?\s*(?:Avl\s+Bal\s+Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, date, ref, balance]
+    priority: 7
+
+  - type: transfer
+    regex: 'Money\s+Transfer:\s*Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+transferred\s+from\s+A/c\s*[\*X]*(?P<account>\d{4})\s+to\s+A/c\s*[\*X]*(?P<to_account>\d{4})\s+on\s+(?P<date>[\d\-]+)\.?\s*(?:Available\s+balance\s+Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?'
+    fields: [amount, account, to_account, date, balance]
+    priority: 8
+
+  - type: reversal
+    regex: 'Refund\s+of\s+Rs\.?\s*(?P<amount>[\d,]+\.?\d*)\s+processed\s+to\s+(?:your\s+)?A/c\s*[\*X]*(?P<account>\d{4})\s+on\s+(?P<date>[\d\-]+)\.?\s*(?:Updated\s+Bal:?\s*Rs\.?\s*(?P<balance>[\d,]+\.?\d*))?\.?\s*(?:Ref:?\s*(?P<ref>\S+))?'
+    fields: [amount, account, date, balance, ref]
+    priority: 9
